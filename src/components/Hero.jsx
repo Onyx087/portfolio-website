@@ -109,6 +109,18 @@ export default function Hero({ copy, onOpenCv }) {
                 </span>
               </div>
 
+              {/* Profile Photo Frame */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-muted)]">
+                <img
+                  src="/profile.jpg"
+                  alt={`${profile.name} — Google Student Ambassador 2026`}
+                  className="w-full h-full object-cover object-[center_18%]"
+                />
+                <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-[var(--bg)]/90 border border-[var(--border)] font-mono-tech text-[10px] text-[var(--ink)]">
+                  {profile.name.toUpperCase()} · GSA ’26
+                </div>
+              </div>
+
               <div className="divide-y divide-[var(--border)]">
                 {copy.specRows.map((row) => (
                   <div key={row.k} className="px-4 py-3 flex items-baseline justify-between gap-3">

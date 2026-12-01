@@ -1,144 +1,122 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-/* ============================================================
-   Custom Theme (Tailwind v4 CSS-first config)
-   ============================================================ */
 @theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
-
-  --color-primary: #0d9488;
-  --color-primary-light: #10b981;
-  --color-primary-dark: #0f766e;
-
-  --color-teal-400: #2dd4bf;
-  --color-teal-500: #14b8a6;
-  --color-teal-600: #0d9488;
-  --color-teal-700: #0f766e;
-
-  --color-emerald-400: #34d399;
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
-
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* ============================================================
-   Base Styles
-   ============================================================ */
+:root {
+  --bg: #f5f2eb;
+  --bg-elevated: #faf8f3;
+  --bg-muted: #ebe6dc;
+  --ink: #14171a;
+  --ink-muted: #525960;
+  --ink-subtle: #788087;
+  --border: #d8d2c5;
+  --border-strong: #bdb6a7;
+  --accent: #0f5c4d;
+  --accent-soft: rgba(15, 92, 77, 0.09);
+  --signal: #b84a27;
+  --signal-soft: rgba(184, 74, 39, 0.1);
+}
+
+html.dark {
+  --bg: #111315;
+  --bg-elevated: #171a1d;
+  --bg-muted: #1e2227;
+  --ink: #eae7e0;
+  --ink-muted: #a1a8b0;
+  --ink-subtle: #6e7680;
+  --border: #272c32;
+  --border-strong: #394048;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.1);
+  --signal: #e07a5f;
+  --signal-soft: rgba(224, 122, 95, 0.12);
+}
+
 * {
-  scroll-behavior: smooth;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background-color: #f8fafc;
-  color: #1e293b;
-  transition: background-color 0.3s, color 0.3s;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body.dark {
-  background-color: #0f172a;
-  color: #f1f5f9;
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
 }
 
-/* ============================================================
-   Scrollbar
-   ============================================================ */
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle drafting paper grid for hero/section accents */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2dd4bf;
+  background: var(--border-strong);
   border-radius: 9999px;
 }
-body.dark ::-webkit-scrollbar-track {
-  background: #1e293b;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 
-/* ============================================================
-   Fade-in Animations (scroll-triggered via JS)
-   ============================================================ */
-.fade-in {
+/* Scroll reveal animation - crisp, no sluggish float */
+.reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.fade-in.visible {
+.reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
-.fade-in-delay-1 { transition-delay: 0.1s; }
-.fade-in-delay-2 { transition-delay: 0.2s; }
-.fade-in-delay-3 { transition-delay: 0.3s; }
-.fade-in-delay-4 { transition-delay: 0.4s; }
 
-/* ============================================================
-   Gradient Utilities
-   ============================================================ */
-.gradient-text {
-  background: linear-gradient(135deg, #0d9488 0%, #10b981 50%, #0ea5e9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-bg {
-  background: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
-}
-
-/* ============================================================
-   Navbar animated underline
-   ============================================================ */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #0d9488, #10b981);
-  transition: width 0.3s ease;
-  border-radius: 2px;
-}
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
-}
-
-/* ============================================================
-   Hero background glow
-   ============================================================ */
-.hero-glow {
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(13, 148, 136, 0.12) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* ============================================================
-   Keyframes
-   ============================================================ */
-@keyframes float-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes orb-pulse {
-  0%, 100% { opacity: 0.08; transform: scale(1); }
-  50% { opacity: 0.15; transform: scale(1.1); }
+/* Print styles for Resume Dossier */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
 }

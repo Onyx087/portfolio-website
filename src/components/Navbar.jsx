@@ -51,8 +51,12 @@ export default function Navbar({ darkMode, setDarkMode, lang, setLang, copy, onO
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-3 text-left group cursor-pointer"
         >
-          <span className="w-8 h-8 rounded-md bg-[var(--ink)] text-[var(--bg)] font-mono-tech text-xs font-semibold flex items-center justify-center tracking-tight group-hover:bg-[var(--accent)] transition-colors">
-            {profile.initials}
+          <span className="w-8 h-8 rounded-md overflow-hidden border border-[var(--border-strong)] group-hover:border-[var(--accent)] transition-colors shrink-0">
+            <img
+              src="/avatar.jpg"
+              alt={profile.name}
+              className="w-full h-full object-cover object-top"
+            />
           </span>
           <div className="leading-tight">
             <span className="font-display font-bold text-sm tracking-tight text-[var(--ink)] block">

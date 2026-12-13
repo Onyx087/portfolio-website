@@ -1,39 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --bg: #f5f2eb;
-  --bg-elevated: #faf8f3;
-  --bg-muted: #ebe6dc;
-  --ink: #14171a;
-  --ink-muted: #525960;
-  --ink-subtle: #788087;
-  --border: #d8d2c5;
-  --border-strong: #bdb6a7;
-  --accent: #0f5c4d;
-  --accent-soft: rgba(15, 92, 77, 0.09);
-  --signal: #b84a27;
-  --signal-soft: rgba(184, 74, 39, 0.1);
-}
-
-html.dark {
-  --bg: #111315;
-  --bg-elevated: #171a1d;
-  --bg-muted: #1e2227;
-  --ink: #eae7e0;
-  --ink-muted: #a1a8b0;
-  --ink-subtle: #6e7680;
-  --border: #272c32;
-  --border-strong: #394048;
-  --accent: #34d399;
-  --accent-soft: rgba(52, 211, 153, 0.1);
-  --signal: #e07a5f;
-  --signal-soft: rgba(224, 122, 95, 0.12);
+  --desk-bg: #ebe7df;
+  --slide-bg: #fcfbf8;
+  --slide-surface: #f4f1ea;
+  --ink: #1f242c;
+  --ink-muted: #4b5563;
+  --ink-subtle: #6b7280;
+  --royal: #1458a8;
+  --royal-dark: #0e4180;
+  --royal-soft: rgba(20, 88, 168, 0.08);
+  --border: #e2ddd2;
+  --border-strong: #cfc8b8;
+  --gold: #c9972c;
+  --accent: #1458a8;
+  --accent-soft: rgba(20, 88, 168, 0.08);
+  --signal: #0f766e;
+  --signal-soft: rgba(15, 118, 110, 0.1);
+  --bg: #fcfbf8;
+  --bg-muted: #f4f1ea;
 }
 
 * {
@@ -44,9 +35,8 @@ html.dark {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: var(--bg);
+  background-color: var(--desk-bg);
   color: var(--ink);
-  transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -60,63 +50,47 @@ h1, h2, h3, h4, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Subtle drafting paper grid for hero/section accents */
-.drafting-grid {
+/* Subtle paper texture for slide cards */
+.slide-card {
+  background-color: var(--slide-bg);
   background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(rgba(20, 88, 168, 0.025) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(244, 241, 234, 0.35) 100%);
+  background-size: 24px 24px, 100% 100%;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 18px 45px -18px rgba(15, 23, 42, 0.14),
+    0 2px 6px -1px rgba(15, 23, 42, 0.05);
 }
 
-/* Minimal scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: var(--desk-bg);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--royal);
 }
 
-/* Scroll reveal animation - crisp, no sluggish float */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Print styles for Resume Dossier */
 @media print {
   body {
     background: #ffffff !important;
-    color: #111111 !important;
   }
   .no-print {
     display: none !important;
   }
-  .print-only-sheet {
-    position: static !important;
+  .slide-card {
     box-shadow: none !important;
-    border: none !important;
-    max-width: 100% !important;
-    max-height: none !important;
-    overflow: visible !important;
-    background: #ffffff !important;
-    color: #111111 !important;
+    border: 1px solid #e5e7eb !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16px !important;
   }
 }
